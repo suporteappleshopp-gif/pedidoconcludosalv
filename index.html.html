@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppleShopp ‑ Loja Online</title>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background-color: #fff8f2; margin:0; padding:0; color:#333; }
+    header { background:#ff6a00; color:white; padding:20px 40px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; box-shadow:0 2px 6px rgba(0,0,0,0.15); }
+    header .logo { display:flex; align-items:center; gap:10px; font-weight:bold; font-size:26px; text-decoration:none; color:white; cursor:pointer; }
+    nav a { color:white; text-decoration:none; margin:0 15px; font-weight:600; cursor:pointer; }
+    .container { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; padding:60px 20px; gap:60px; }
+    .product-image img { width:450px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.15); }
+    .product-info { max-width:420px; background:white; border-radius:20px; padding:30px; box-shadow:0 5px 15px rgba(0,0,0,0.1); position:relative; }
+    .promo-banner { position:absolute; top:-65px; right:-20px; width:180px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.2); }
+    .product-type { font-size:13px; color:#888; margin-bottom:5px; text-transform:uppercase; }
+    .product-info h2 { font-size:26px; color:#222; margin-bottom:10px; }
+    .price { color:#ff6a00; font-size:30px; font-weight:bold; margin:20px 0 10px;}
+    .installment { display:flex; align-items:center; gap:8px; color:#555; margin-bottom:20px; }
+    .installment img { width:22px; height:22px; }
+    .buy-button { background-color:#ff6a00; color:white; border:none; padding:14px 28px; border-radius:12px; font-size:16px; cursor:pointer; transition:background 0.3s; width:100%; }
+    .buy-button:hover { background-color:#e65c00; }
+    .cores { display:flex; gap:12px; margin-top:20px; }
+    .cor { width:30px; height:30px; border-radius:50%; border:2px solid #ccc; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:12px; color:white; }
+    .preto { background-color:black; border:2px solid #ff6a00; }
+    .branco { background-color:white; color:#333; cursor:not-allowed; opacity:0.5; }
+
+    .checkout-section {
+      max-width:420px; background:white; border-radius:20px; padding:25px 30px; margin:30px auto; box-shadow:0 5px 15px rgba(0,0,0,0.1); display:none;
+    }
+    .checkout-section h3 { color:#ff6a00; margin-top:0; }
+    .checkout-section input {
+      width:100%; padding:10px 12px; margin:8px 0; border-radius:8px; border:1px solid #ccc; outline:none;
+    }
+    .checkout-section button {
+      background-color:#ff6a00; border:none; color:white; padding:14px; border-radius:12px; cursor:pointer; font-size:16px; width:100%; margin-top:15px;
+    }
+    .checkout-section button:hover { background-color:#e65c00; }
+
+    .resumo-pedido {
+      display:flex; gap:15px; background-color:#fff8f2; padding:15px; border-radius:12px; margin-bottom:15px; box-shadow:0 3px 10px rgba(0,0,0,0.1);
+      align-items:center;
+    }
+    .resumo-pedido img { width:80px; border-radius:10px; }
+    .resumo-dados { display:flex; flex-direction:column; gap:5px; }
+
+    footer { background-color:#ff6a00; color:white; text-align:center; padding:20px; margin-top:50px; line-height:1.6; }
+    footer a { color:white; text-decoration:underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="logo" onclick="mostrarLoja()">
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833314.png" alt="Carrinho" style="height:32px;"> AppleShopp
+  </a>
+  <nav>
+    <a onclick="mostrarLoja()">Loja</a>
+  </nav>
+</header>
+
+<div id="pagina-loja" class="container">
+  <div class="product-image">
+    <img src="iphone16propreto.jpeg" alt="iPhone 16 Pro Preto">
+  </div>
+
+  <div class="product-info">
+    <img src="blackfriday1.jpeg" alt="Promoção Black Friday" class="promo-banner">
+    <div class="product-type">Celular Móvel</div>
+    <h2>Apple iPhone 16 Pro (512 GB) – Titânio Preto</h2>
+    <div class="price">R$ 5.499,00</div>
+    <div class="installment">
+      <img src="https://cdn-icons-png.flaticon.com/512/891/891462.png" alt="Cartão">
+      <span>Parcelamento em até 12x sem juros</span>
+    </div>
+
+    <div class="cores">
+      <div class="cor preto" title="Preto"></div>
+      <div class="cor branco" title="Branco – Esgotado">X</div>
+    </div>
+
+    <button class="buy-button" onclick="mostrarEndereco()">🛒 Comprar agora</button>
+  </div>
+</div>
+
+<!-- Tela de Endereço -->
+<div id="endereco-section" class="checkout-section">
+  <h3>Preencha seu endereço</h3>
+  <input type="text" id="nome" placeholder="Nome completo" required>
+  <input type="text" id="cep" placeholder="CEP" required>
+  <input type="text" id="rua" placeholder="Rua" required>
+  <input type="text" id="numero" placeholder="Número" required>
+  <input type="text" id="bairro" placeholder="Bairro" required>
+  <input type="text" id="cidade" placeholder="Cidade" required>
+  <input type="text" id="estado" placeholder="Estado (UF)" required>
+  <button onclick="validarEndereco()">Continuar para Pagamento</button>
+</div>
+
+<!-- Tela de Pagamento -->
+<div id="pagamento-section" class="checkout-section">
+  <div class="resumo-pedido">
+    <img src="iphone16propreto.jpeg" alt="Produto">
+    <div class="resumo-dados">
+      <p><strong>Produto:</strong> Apple iPhone 16 Pro (512 GB) – Titânio Preto</p>
+      <p><strong>Cor:</strong> Preto</p>
+      <p><strong>Preço:</strong> R$ 5.499,00</p>
+      <p id="resumo-endereco"><strong>Endereço:</strong> </p>
+    </div>
+  </div>
+
+  <button onclick="redirecionarPagamento()">Finalizar Pagamento</button>
+</div>
+
+<footer>
+  <p>📞 Atendimento ao cliente: <strong>0800 777 9000</strong></p>
+  <p>✉️ E‑mail de suporte: <a href="mailto:suporteappleshopp@gmail.com">suporteappleshopp@gmail.com</a></p>
+  <p>© 2025 AppleShopp – Todos os direitos reservados</p>
+</footer>
+
+<script>
+  function mostrarLoja(){
+    document.getElementById('pagina-loja').style.display = 'flex';
+    document.getElementById('endereco-section').style.display = 'none';
+    document.getElementById('pagamento-section').style.display = 'none';
+    window.scrollTo(0,0);
+  }
+
+  function mostrarEndereco(){
+    document.getElementById('pagina-loja').style.display = 'none';
+    document.getElementById('endereco-section').style.display = 'block';
+    window.scrollTo(0,0);
+  }
+
+  function validarEndereco(){
+    const nome = document.getElementById('nome').value.trim();
+    const cep  = document.getElementById('cep').value.trim();
+    const rua  = document.getElementById('rua').value.trim();
+    const numero = document.getElementById('numero').value.trim();
+    const bairro = document.getElementById('bairro').value.trim();
+    const cidade = document.getElementById('cidade').value.trim();
+    const estado = document.getElementById('estado').value.trim();
+
+    if (!nome || !cep || !rua || !numero || !bairro || !cidade || !estado){
+      alert("Por favor, preencha todos os campos do endereço.");
+      return;
+    }
+
+    const enderecoCompleto = `${nome}, ${rua}, ${numero}, ${bairro}, ${cidade} ‑ ${estado}, CEP: ${cep}`;
+    document.getElementById('resumo-endereco').textContent = "Endereço: " + enderecoCompleto;
+
+    document.getElementById('endereco-section').style.display = 'none';
+    document.getElementById('pagamento-section').style.display = 'block';
+    window.scrollTo(0,0);
+  }
+
+  function redirecionarPagamento(){
+    const linkPagamento = "https://mpago.la/2GsLZDe";
+    window.location.href = linkPagamento;
+  }
+</script>
+
+</body>
+</html>
